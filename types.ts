@@ -28,3 +28,21 @@ export enum Section {
   EXPERIENCE = 'experience',
   CONTACT = 'contact'
 }
+
+export interface CaseStudy {
+  id: string;
+  company: string;
+  tagline?: string;
+  role: string;
+  period: string;
+  task: string;
+  taskPoints?: string[];
+  idea?: string;
+  reasons?: { title: string; text: string }[];
+  realization: string[];
+  imageUrl: string;
+  imageSide?: 'left' | 'right';
+  folderUrl: string;
+  images?: string[];
+  presentations?: { title: string; url: string }[];
+}

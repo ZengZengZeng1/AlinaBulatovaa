@@ -13,10 +13,10 @@ import Footer from './components/Footer';
 
 const App: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-white selection:bg-neon selection:text-dark">
+    <div className="min-h-screen bg-white text-black selection:bg-neon selection:text-dark">
       {/* Decorative lines for brutalist feel */}
-      <div className="fixed left-6 top-0 bottom-0 w-[1px] bg-white/5 z-0" />
-      <div className="fixed right-6 top-0 bottom-0 w-[1px] bg-white/5 z-0" />
+      <div className="fixed left-6 top-0 bottom-0 w-[1px] bg-black/5 z-0" />
+      <div className="fixed right-6 top-0 bottom-0 w-[1px] bg-black/5 z-0" />
 
       <Navbar />
       

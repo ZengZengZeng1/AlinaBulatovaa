@@ -2,8 +2,13 @@
 import { GoogleGenAI } from "@google/genai";
 import { SYSTEM_PROMPT } from "../constants";
 
-// Fix: Initialize GoogleGenAI once at the module level using process.env.API_KEY directly
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+// Клиент создаётся лениво (при первом сообщении), а не при загрузке сайта:
+// без API-ключа (например, в preview-деплое) сайт всё равно открывается.
+let aiClient: GoogleGenAI | null = null;
+const getAI = () => {
+  if (!aiClient) aiClient = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  return aiClient;
+};
 
 export class GeminiService {
   /**
@@ -13,7 +18,7 @@ export class GeminiService {
   async chat(message: string, history: { role: 'user' | 'model', parts: { text: string }[] }[] = []) {
     try {
       // Fix: Call generateContent directly on ai.models with the specified model and contents
-      const response = await ai.models.generateContent({
+      const response = await getAI().models.generateContent({
         model: "gemini-3-flash-preview",
         contents: [
           ...history,

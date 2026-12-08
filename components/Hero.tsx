@@ -16,8 +16,8 @@ const Hero: React.FC = () => {
             ))}
           </div>
           
-          <h1 className="font-brutal text-[14vw] md:text-[10vw] leading-[0.85] mb-6">
-            Creator <br/> Creative <br/> Copywriter
+          <h1 className="font-brutal text-xl md:text-3xl leading-tight mb-6">
+            Creator / Creative / Copywriter
           </h1>
         </div>
 
@@ -44,10 +44,10 @@ const Hero: React.FC = () => {
           </div>
           
           <div className="w-full md:w-1/2 md:pb-6">
-            <p className="text-2xl md:text-3xl font-bold leading-tight mb-8">
+            <p className="text-base md:text-xl font-bold leading-snug mb-8">
               {PERSONAL_INFO.bio}
             </p>
-            <div className="flex flex-wrap gap-4 text-sm font-bold opacity-60 uppercase tracking-widest">
+            <div className="flex flex-wrap gap-4 text-xs font-bold opacity-60 uppercase tracking-widest">
               <span>RELIZ</span> • <span>Borscht</span> • <span>Maree</span> • <span>VK</span> • <span>Yandex</span>
             </div>
           </div>

@@ -5,21 +5,22 @@ import { CASE_STUDIES } from '../constants';
 const ProjectsSection: React.FC = () => {
   return (
     <section id="projects" className="py-24 px-6 md:px-10">
-      <div className="pill border-neon text-neon inline-flex items-center gap-2 text-xs font-bold mb-16 uppercase tracking-widest">
+      <div className="pill border-black text-black inline-flex items-center gap-2 text-xs font-bold mb-16 uppercase tracking-widest">
           ✦ Этапы карьеры
       </div>
 
       <div className="space-y-32">
         {CASE_STUDIES.map((caseStudy, idx) => {
-          const hasPresentations = 'presentations' in caseStudy && (caseStudy as any).presentations && (caseStudy as any).presentations.length > 0;
-          const hasImages = 'images' in caseStudy && (caseStudy as any).images && (caseStudy as any).images.length > 0;
+          const hasPresentations = !!caseStudy.presentations && caseStudy.presentations.length > 0;
+          const hasImages = !!caseStudy.images && caseStudy.images.length > 0;
+          const imageOnRight = caseStudy.imageSide ? caseStudy.imageSide === 'right' : idx % 2 !== 0;
           return (
           <div key={caseStudy.id} className="space-y-10">
-            <div className={`flex flex-col ${idx % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} gap-10 md:gap-20 items-center`}>
+            <div className={`flex flex-col ${imageOnRight ? 'md:flex-row-reverse' : 'md:flex-row'} gap-10 md:gap-20 items-center`}>
               {/* Image Frame Column - only shown when there's a single feature image */}
               {caseStudy.imageUrl && (
                 <div className="w-full md:w-[35%]">
-                  <div className="aspect-[4/3] overflow-hidden rounded-[30px] border border-white/10 relative group bg-white/10 flex items-center justify-center p-6 transition-colors hover:bg-white/15">
+                  <div className="aspect-[4/3] overflow-hidden rounded-[30px] border border-black/10 relative group bg-black/[0.03] flex items-center justify-center p-6 transition-colors hover:bg-black/5">
                     <img 
                       src={caseStudy.imageUrl} 
                       alt={caseStudy.company} 
@@ -30,31 +31,71 @@ const ProjectsSection: React.FC = () => {
                       }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity">
-                       <div className="font-brutal text-2xl text-neon">{caseStudy.company}</div>
+                       <div className="font-brutal text-lg text-neon">{caseStudy.company}</div>
                     </div>
                   </div>
                 </div>
               )}
               
               {/* Content Column - takes full width when there's no feature image */}
-              <div className={`w-full space-y-8 ${caseStudy.imageUrl ? 'md:w-[60%]' : ''}`}>
+              <div className={`w-full space-y-6 ${caseStudy.imageUrl ? 'md:w-[60%]' : ''}`}>
                 <div className="inline-block px-4 py-1 bg-neon text-dark font-bold text-[10px] uppercase tracking-widest rounded-full">
                   {caseStudy.role}
                 </div>
-                <h3 className="font-brutal text-4xl md:text-5xl">{caseStudy.company}</h3>
+                <div className="space-y-2">
+                  <h3 className="font-brutal text-2xl md:text-3xl leading-tight">{caseStudy.company}</h3>
+                  {caseStudy.tagline && (
+                    <p className="font-brutal text-lg md:text-xl leading-tight">{caseStudy.tagline}</p>
+                  )}
+                </div>
                 
-                <div className="space-y-4">
-                  <h4 className="text-xs font-bold uppercase tracking-widest text-white/40">Бизнес-задача:</h4>
-                  <p className="text-xl font-medium leading-snug">{caseStudy.task}</p>
+                <div className="space-y-3">
+                  <h4 className="text-xs font-bold uppercase tracking-widest text-black/50">{caseStudy.taskPoints ? 'Задача:' : 'Бизнес-задача:'}</h4>
+                  {caseStudy.task && (
+                    <p className="text-base font-medium leading-snug">{caseStudy.task}</p>
+                  )}
+                  {caseStudy.taskPoints && (
+                    <ul className="grid grid-cols-1 gap-2">
+                      {caseStudy.taskPoints.map((point, i) => (
+                        <li key={i} className="flex items-start gap-3 text-sm font-medium leading-snug">
+                          <span className="text-black">✦</span> {point}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
 
+                {caseStudy.idea && (
+                  <div className="space-y-3">
+                    <h4 className="text-xs font-bold uppercase tracking-widest text-black/50">Идея и механика:</h4>
+                    <p className="text-sm font-medium leading-relaxed">{caseStudy.idea}</p>
+                  </div>
+                )}
+
+                {caseStudy.reasons && caseStudy.reasons.length > 0 && (
+                  <div className="space-y-3">
+                    <h4 className="text-xs font-bold uppercase tracking-widest text-black/50">Почему это сработает:</h4>
+                    <ol className="grid grid-cols-1 gap-4">
+                      {caseStudy.reasons.map((reason, i) => (
+                        <li key={i} className="flex items-start gap-3 text-sm leading-relaxed">
+                          <span className="font-bold">{i + 1}.</span>
+                          <div>
+                            <div className="font-bold">{reason.title}</div>
+                            <div className="font-medium text-black/80">{reason.text}</div>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+
                 {caseStudy.realization.length > 0 && (
-                  <div className="space-y-4">
-                    <h4 className="text-xs font-bold uppercase tracking-widest text-white/40">Реализация:</h4>
+                  <div className="space-y-3">
+                    <h4 className="text-xs font-bold uppercase tracking-widest text-black/50">Реализация:</h4>
                     <ul className="grid grid-cols-1 gap-3">
                       {caseStudy.realization.map((step, i) => (
-                        <li key={i} className="flex items-start gap-3 text-sm font-bold text-white/80">
-                          <span className="text-neon">✦</span> {step}
+                        <li key={i} className="flex items-start gap-3 text-[13px] font-bold text-black/80">
+                          <span className="text-black">✦</span> {step}
                         </li>
                       ))}
                     </ul>
@@ -68,11 +109,11 @@ const ProjectsSection: React.FC = () => {
                       href={caseStudy.folderUrl} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-4 px-8 py-3 border-2 border-neon text-neon font-brutal text-md rounded-full hover:bg-neon hover:text-dark transition-all duration-300 group/btn"
+                      className="inline-flex items-center gap-4 px-6 py-2.5 border-2 border-black text-black font-brutal text-sm rounded-full hover:bg-black hover:text-white transition-all duration-300 group/btn"
                     >
                       Ознакомиться с кейсами
                       <svg 
-                        width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"
+                        width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"
                         className="transform group-hover/btn:translate-x-1 transition-transform"
                       >
                         <path d="M7 17L17 7M17 7H7M17 7V17" />
@@ -82,8 +123,8 @@ const ProjectsSection: React.FC = () => {
                 )}
 
                 <div className="pt-4 flex items-center gap-3">
-                  <div className="w-8 h-[1px] bg-neon/30" />
-                  <p className="font-bold text-[10px] uppercase tracking-[0.2em] text-neon/60">
+                  <div className="w-8 h-[1px] bg-black/30" />
+                  <p className="font-bold text-[10px] uppercase tracking-[0.2em] text-black/60">
                     {caseStudy.period}
                   </p>
                 </div>
@@ -93,11 +134,11 @@ const ProjectsSection: React.FC = () => {
             {/* Interactive presentation embeds - clickable, slide-by-slide navigation */}
             {hasPresentations && (
               <div className="space-y-4">
-                <h4 className="text-xs font-bold uppercase tracking-widest text-white/40">Примеры кейсов:</h4>
+                <h4 className="text-xs font-bold uppercase tracking-widest text-black/50">Примеры кейсов:</h4>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {(caseStudy as any).presentations.map((pres: { title: string; url: string }, i: number) => (
+                  {caseStudy.presentations!.map((pres, i) => (
                     <div key={i} className="space-y-2">
-                      <div className="aspect-video rounded-2xl overflow-hidden border border-white/10 bg-white/5">
+                      <div className="aspect-video rounded-2xl overflow-hidden border border-black/10 bg-black/[0.03]">
                         <iframe
                           src={pres.url}
                           className="w-full h-full"
@@ -106,7 +147,7 @@ const ProjectsSection: React.FC = () => {
                           title={pres.title}
                         />
                       </div>
-                      <p className="text-xs font-bold text-white/50 text-center">{pres.title}</p>
+                      <p className="text-xs font-bold text-black/70 text-center">{pres.title}</p>
                     </div>
                   ))}
                 </div>
@@ -116,10 +157,10 @@ const ProjectsSection: React.FC = () => {
             {/* Additional photo gallery */}
             {hasImages && (
               <div className="space-y-4">
-                <h4 className="text-xs font-bold uppercase tracking-widest text-white/40">Визуализация:</h4>
+                <h4 className="text-xs font-bold uppercase tracking-widest text-black/50">Визуализация:</h4>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                  {(caseStudy as any).images.map((img: string, i: number) => (
-                    <div key={i} className="aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 bg-white/5">
+                  {caseStudy.images!.map((img, i) => (
+                    <div key={i} className="aspect-[4/5] rounded-2xl overflow-hidden border border-black/10 bg-black/[0.03]">
                       <img
                         src={img}
                         alt={`${caseStudy.company} ${i + 1}`}
